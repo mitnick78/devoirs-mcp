@@ -43,10 +43,10 @@ def render_pdf(template: str, document: Document, extra: dict | None = None, suf
             sys_inputs={"data": json.dumps(data, ensure_ascii=False)},
         )
     except typst.TypstError as error:
-        raise RenderError(
-            f"Typst could not compile the document: {error}. "
-            "Check the formulas between $...$ (Typst syntax: 1/2, x^2, sqrt(x), 3 times 4)."
-        ) from error
+        message = f"Typst could not compile the document: {error}."
+        if "panicked with" not in str(error):  # a panic is a rule from the template (e.g. one page max)
+            message += " Check the formulas between $...$ (Typst syntax: 1/2, x^2, sqrt(x), 3 times 4)."
+        raise RenderError(message) from error
     path = output_dir() / file_name(document, suffix)
     path.write_bytes(pdf_bytes)
     return path

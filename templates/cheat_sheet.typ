@@ -18,3 +18,10 @@
 #if data.mistakes.len() > 0 {
   box-note([Pièges à éviter], list(..data.mistakes.map(rich)), color: orange)
 }
+
+#context {
+  let pages = counter(page).final().first()
+  if pages > 1 {
+    panic("the cheat sheet is " + str(pages) + " pages long, it must fit on one page. Shorten the texts (fewer key points or shorter sentences) and try again")
+  }
+}
